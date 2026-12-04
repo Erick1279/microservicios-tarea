@@ -1,10 +1,10 @@
-version: '3.8'
-
 services:
   users-api:
     build: ./users-api
     ports:
       - "8000:8000"
+    environment:
+      - DB_TYPE=sqlite
     volumes:
       - users_data:/data
 
@@ -12,6 +12,8 @@ services:
     build: ./auth-api
     ports:
       - "8001:8001"
+    environment:
+      - DB_TYPE=sqlite
     volumes:
       - auth_data:/data
 
@@ -19,6 +21,8 @@ services:
     build: ./orders-api
     ports:
       - "8002:8002"
+    environment:
+      - DB_TYPE=sqlite
     volumes:
       - orders_data:/data
 
@@ -26,6 +30,8 @@ services:
     build: ./products-api
     ports:
       - "8003:8003"
+    environment:
+      - DB_TYPE=sqlite
     volumes:
       - products_data:/data
 
